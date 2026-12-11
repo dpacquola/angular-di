@@ -4,13 +4,12 @@ import { CartService } from './cart.service';
 import { SettingsService } from './settings.service';
 
 @Component({
-  selector: 'app-navbar',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    RouterLink
-  ],
-  template: `
+    selector: 'app-navbar',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        RouterLink
+    ],
+    template: `
       <div class="navbar bg-base-100">
           <div class="flex-1">
             <a
@@ -71,7 +70,7 @@ import { SettingsService } from './settings.service';
 
       {{render()}}
   `,
-  styles: ``
+    styles: ``
 })
 export class NavbarComponent {
   cartService = inject(CartService)

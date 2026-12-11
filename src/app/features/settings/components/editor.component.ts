@@ -3,13 +3,12 @@ import {ChangeDetectionStrategy, Component, inject} from '@angular/core';
 import { SettingsService } from '../../../core/settings.service';
 
 @Component({
-  selector: 'app-editor',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    JsonPipe
-  ],
-  template: `
+    selector: 'app-editor',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        JsonPipe
+    ],
+    template: `
     <h1 class="text-xl my-6">Editor</h1>
 
     <div class="flex gap-2 items-center">
@@ -43,7 +42,7 @@ import { SettingsService } from '../../../core/settings.service';
 
     {{render()}}
   `,
-  styles: ``
+    styles: ``
 })
 export class EditorComponent {
   settingsService = inject(SettingsService)

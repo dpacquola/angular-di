@@ -1,11 +1,10 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CartService } from '../../core/cart.service';
 
 @Component({
-  selector: 'app-cart',
-  standalone: true,
-  imports: [],
-  template: `
+    selector: 'app-cart',
+    imports: [],
+    template: `
 
     @if (cartService.cartIsEmpty()) {
     <div class="text-center my-6">No Items in Cart</div>
@@ -42,7 +41,8 @@ import { CartService } from '../../core/cart.service';
 
 
   `,
-  styles: ``
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styles: ``
 })
 export default class CartComponent {
   cartService = inject(CartService)

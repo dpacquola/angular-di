@@ -1,16 +1,15 @@
 import { JsonPipe } from '@angular/common';
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { CartService } from '../../core/cart.service';
 import { SettingsService } from '../../core/settings.service';
 import { Product } from '../../model/product';
 
 @Component({
-  selector: 'app-home',
-  standalone: true,
-  imports: [
-    JsonPipe
-  ],
-  template: `
+    selector: 'app-home',
+    imports: [
+        JsonPipe
+    ],
+    template: `
     <div class="flex gap-6 justify-center">
       @for (product of products(); track product.id) {
       <div class="card w-full bg-base-100 shadow-xl">
@@ -41,7 +40,8 @@ import { Product } from '../../model/product';
 
     <pre>{{cartService.items() | json}}</pre>
   `,
-  styles: ``
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styles: ``
 })
 export default class HomeComponent {
   products = signal<Product[]>(initialState)

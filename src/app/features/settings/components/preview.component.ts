@@ -1,15 +1,10 @@
-import { JsonPipe } from '@angular/common';
 import {ChangeDetectionStrategy, Component, inject} from '@angular/core';
 import { SettingsService } from '../../../core/settings.service';
 
 @Component({
-  selector: 'app-preview',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    JsonPipe
-  ],
-  template: `
+    selector: 'app-preview',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    template: `
     <h1 class="text-xl my-6">Preview</h1>
 
     <div
@@ -40,7 +35,7 @@ import { SettingsService } from '../../../core/settings.service';
 
     {{render()}}
   `,
-  styles: ``
+    styles: ``
 })
 export class PreviewComponent {
   settingsService = inject(SettingsService)

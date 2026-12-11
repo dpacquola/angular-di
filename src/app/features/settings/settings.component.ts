@@ -1,17 +1,16 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { EditorComponent } from './components/editor.component';
 import { PreviewComponent } from './components/preview.component';
 import {NgOptimizedImage} from '@angular/common';
 
 @Component({
-  selector: 'app-settings',
-  standalone: true,
-  imports: [
-    EditorComponent,
-    PreviewComponent,
-    NgOptimizedImage
-  ],
-  template: `
+    selector: 'app-settings',
+    imports: [
+        EditorComponent,
+        PreviewComponent,
+        NgOptimizedImage
+    ],
+    template: `
     <h1 class="text-3xl text-center my-6">Settings</h1>
 
     <div class="flex flex-col md:flex-row mx-3">
@@ -63,7 +62,8 @@ import {NgOptimizedImage} from '@angular/common';
 
 
   `,
-  styles: ``
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styles: ``
 })
 export default class SettingsComponent {
 
